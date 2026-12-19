@@ -15,9 +15,16 @@ Start MongoDB on `localhost:27017`. In one terminal, run `npm ci` and `npm run d
 
 Build the website with `npm run build` from `frontend/`.
 
-## Docker Compose
+## Deploy with Docker Compose
 
-From the project root, run `docker compose up --build -d`, then open `http://localhost:8080`. Compose starts the frontend, API, and MongoDB. Database data persists in the `mongodb_data` volume. Stop the services with `docker compose down`; add `--volumes` to also erase database data. Set `PORT` to change the host port.
+Install Docker Engine and the Docker Compose plugin on the host, copy or clone this repository, then run these commands from the project root:
+
+```sh
+docker compose up --build -d
+docker compose logs -f
+```
+
+Open `http://<server-address>:8080`. Set `PORT` in the environment to change the host port. For a public deployment, point a domain at the host and put an HTTPS reverse proxy such as Caddy or Nginx in front of this port. The app, API, and MongoDB run as separate containers; only the frontend port is published, and MongoDB data persists in the `mongodb_data` volume. After updating the code, run `docker compose up --build -d` again. Stop the services with `docker compose down`; add `--volumes` only when you intend to erase database data.
 
 On first launch, create the administrator account in the setup screen with a unique username and a password of at least 10 characters. The administrator can create administrator and staff logins from the GS Store menu under **User accounts**. Staff can create bills and see their own sales; administrators can manage inventory and accounts and view all sales by counter or salesperson.
 
